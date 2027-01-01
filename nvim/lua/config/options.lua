@@ -10,9 +10,14 @@ vim.o.shiftwidth = 4
 vim.g.maplocalleader = ","        -- NOTE 1
 vim.opt.wrap = true               -- NOTE 2
 vim.opt.clipboard = "unnamedplus" -- NOTE 3
-vim.b.minipairs_disable = true    -- NOTE 4
-vim.api.nvim_set_hl(0, "SpellBad", { fg = "#FF0000", sp = "#FF0000", bold = true, undercurl = true })
+vim.g.minipairs_disable = true    -- NOTE 4
 vim.opt.conceallevel = 0
-vim.api.nvim_set_hl(0, "SpellBad", { fg = "#ff0000", underline = true })
+--vim.api.nvim_set_hl(0, "SpellBad", { fg = "#FF0000", sp = "#FF0000", bold = true, undercurl = true })
+--vim.api.nvim_set_hl(0, "SpellBad", { fg = "#ff0000", underline = true })
+vim.api.nvim_create_autocmd("ColorScheme", {
+    callback = function()
+        vim.api.nvim_set_hl(0, "SpellBad", { fg = "#ff0000", undercurl = true })
+    end,
+})
 -- vim.g.lazyvim_cmp = "nvim-cmp"
 -- vim.opt.completeopt = { "menu", "menuone", "noselect" }

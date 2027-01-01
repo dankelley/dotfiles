@@ -17,24 +17,25 @@ return {
         },
     },
 
+    { "saghen/blink.cmp", opts = { keymap = { preset = "super-tab" } } },
 
-    -- Tab accepts the completion (so \div<Tab> -> ÷)
-    {
-        "hrsh7th/nvim-cmp",
-        opts = function(_, opts)
-            local cmp = require("cmp")
+    --OLD -- Tab accepts the completion (so \div<Tab> -> ÷)
+    --OLD {
+    --OLD     "hrsh7th/nvim-cmp",
+    --OLD     opts = function(_, opts)
+    --OLD         local cmp = require("cmp")
 
-            opts.mapping = vim.tbl_extend("force", opts.mapping or {}, {
-                ["<Tab>"] = cmp.mapping(function(fallback)
-                    if cmp.visible() then
-                        cmp.confirm({ select = true }) -- accept the first/selected item
-                    else
-                        fallback()
-                    end
-                end, { "i", "s" }),
-            })
-        end,
-    },
+    --OLD         opts.mapping = vim.tbl_extend("force", opts.mapping or {}, {
+    --OLD             ["<Tab>"] = cmp.mapping(function(fallback)
+    --OLD                 if cmp.visible() then
+    --OLD                     cmp.confirm({ select = true }) -- accept the first/selected item
+    --OLD                 else
+    --OLD                     fallback()
+    --OLD                 end
+    --OLD             end, { "i", "s" }),
+    --OLD         })
+    --OLD     end,
+    --OLD },
 }
 -- return {
 --  {

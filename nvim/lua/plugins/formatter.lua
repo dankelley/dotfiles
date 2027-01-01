@@ -1,4 +1,4 @@
--- This increases the formatting time limit to 60 seconds
+-- This increases the formatting time limit.
 -- see https://github.com/LazyVim/LazyVim/issues/51
 -- Also, see issue 2 from Clark Richards, which suggested a new
 -- way to write this to avoid warnings that started to appear

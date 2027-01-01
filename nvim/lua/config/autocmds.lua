@@ -21,7 +21,6 @@ vim.api.nvim_create_autocmd("FileType", {
         vim.keymap.set("n", "<CR>", function()
             iron.send_line()
             vim.cmd("normal! j")
-            desc = "Send current line to Julia REPL"
         end, {
             buffer = true,
             desc = "Send line to Julia REPL and move down",
