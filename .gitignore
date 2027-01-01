@@ -6,3 +6,4 @@ vim/.vim/spell
 *.swp
 *~
 .DS_Store
+nvim/pack
