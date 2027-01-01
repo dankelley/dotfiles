@@ -4,12 +4,14 @@
     excludefiles = /Users/kelley/.gitignore
     #excludesfile = /Users/kelley/.gitignore_global
     pager = less -+F -+X
+	editor = nvim
 [alias]
     s=status
     graph = log --graph --all --pretty=format:'[%h] %s (%ar)'
     l = log --pretty='format:%h %cD %s' --shortstat --pretty=oneline --abbrev-commit
     ll = log --pretty='format:%h %cD %s' --stat --pretty=oneline --abbrev-commit
     diffw = diff --ignore-space-change
+    wdiff = diff --word-diff=color
 [user]
     name = dankelley
     email = kelley.dan@gmail.com
@@ -39,3 +41,12 @@
 	process = git-lfs filter-process
 	required = true
 	clean = git-lfs clean -- %f
+[log]
+    date = iso
+[diff]
+    algorithm = histogram
+    colorMoved = plain
+    mnemonicPrefix = true
+    renames = true
+[commit]
+    verbose = true

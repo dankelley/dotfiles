@@ -1,7 +1,8 @@
 # font-family = IBM Plex Mono Medium
 font-size = 18
+font-family = "JetBrainsMonoNL Nerd Font"
 # theme = Desert -- the nvim powerline is difficult to read
 # theme = xcodedarkhc
-theme = catppuccin-mocha
+#theme = catppuccin-mocha
 keybind = global:control+comma=toggle_quick_terminal
 

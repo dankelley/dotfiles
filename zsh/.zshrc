@@ -90,11 +90,13 @@ if [[ $OSTYPE == darwin* && $CPUTYPE == "arm"64 ]]; then
   #export EDITOR='/Users/kelley/.local/bin/lvim'
   #export EDITOR='/Applications/MacVim.app/Contents/bin/vim'
   #export EDITOR='/Users/kelley/nvim-macos-arm64/bin/nvim'
-  export EDITOR='/opt/homebrew/bin/nvim'
+  #export EDITOR='/opt/homebrew/bin/nvim'
+  export EDITOR='/Users/kelley/.local/share/bob/nvim-bin/nvim'
 else
   #export EDITOR='/usr/local/bin/nvim'
   #export EDITOR='/Users/kelley/.local/bin/lvim'
-  export EDITOR='/usr/local/bin/nvim'
+  #export EDITOR='/usr/local/bin/nvim'
+  export EDITOR='/Users/kelley/.local/share/bob/nvim-bin/nvim'
   #export EDITOR='/Users/kelley/nvim-macos/bin/nvim'
   #export EDITOR='/Applications/MacVim.app/Contents/bin/vim'
 fi
@@ -110,15 +112,17 @@ fi
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-alias clean='rm -rf *~'
-alias dirs='dirs -v'
-alias cp='cp -i'
-alias ctags='/usr/local/bin/ctags' # use homebrew, not mac, for R
+#alias clean='rm -rf *~'
+#alias dirs='dirs -v'
+#alias cp='cp -i'
+#alias ctags='/usr/local/bin/ctags' # use homebrew, not mac, for R
 alias hist='history|tail -33'
 alias m=make
+#alias ll='latexmk -pdf -bibtex'
 alias mvim='/Applications/MacVim.app/Contents/bin/mvim'
 #alias lvim='/Users/kelley/.local/bin/lvim'
 alias ggn='git grep -n'
+alias ggni='git grep -n -i'
 
 #if [[ $OSTYPE == darwin* && $CPUTYPE == arm64 ]]; then
 #	alias nvim='/Users/kelley/nvim-macos-arm64/bin/nvim'
@@ -130,10 +134,10 @@ alias ggn='git grep -n'
 #alias r='open -a R.app .'
 alias rm='rm -i'
 #alias R='open -a R.app .'
-alias rs='open -a Rstudio .'
+#alias rs='open -a Rstudio .'
 alias skim='open -a skim'
 #alias v='~/bin/v'
-alias vim='/Applications/MacVim.app/Contents/bin/vim'
+#alias vim='/Applications/MacVim.app/Contents/bin/vim'
 #alias t='tmux a'
 alias ',n'='PYTHONPATH=~/git/nota python3 -m nota'
 #alias ',d'='PYTHONPATH=~/git/diarydek python3 -m diarydek'
@@ -141,7 +145,9 @@ alias ',da'='diarydek --database=~/Documents/diary/admin.db'
 alias ',dr'='diarydek --database=~/Documents/diary/research.db'
 #alias ',dw'='diarydek --database=~/Documents/diary/work.db'
 alias ',dp'='diarydek --database=~/Documents/diary/personal.db'
-alias ',tc'='typst compile'
+#alias ',tc'='typst compile'
+#alias ',r'='radian'
+
 function ,dpw() {
     diarydek --database=~/Documents/diary/personal.db $* : weight
     /usr/local/bin/Rscript /Users/kelley/git/personal/health/weight/weight.R
@@ -156,9 +162,8 @@ function ssht() {
 # in a ctrl-d habit in terminals, which kills a tmux session.
 setopt ignore_eof
 
-# create a pdf from an Rmarkdown file
 function Rmd() {
-    R --no-save -e 'library(rmarkdown); render("'$1'", "pdf_document", encoding="UTF-8")'
+    R --no-save -e 'library(knitr); library(rmarkdown); rmarkdown::render("'$1'")' # , "pdf_document", encoding="UTF-8")'
 }
 # create a docx from an Rmarkdown file
 function Rmdw() {
@@ -170,6 +175,9 @@ function Rmdhtml() {
 }
 function Rmdmd() {
     R --no-save -e 'library(rmarkdown); render("'$1'", "md_document", encoding="UTF-8")'
+}
+function Rmdpdf() {
+    R --no-save -e 'library(rmarkdown); render("'$1'", "pdf_document", encoding="UTF-8")'
 }
 
 
@@ -191,9 +199,9 @@ test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell
 
 export _R_REGEX_MARK_NEW_RESULT_AS_BYTES_="TRUE"
 
-function joss() {
-    docker run --rm --volume $PWD:/data --user $(id -u):$(id -g) --env JOURNAL=joss openjournals/inara
-}
+#function joss() {
+#    docker run --rm --volume $PWD:/data --user $(id -u):$(id -g) --env JOURNAL=joss openjournals/inara
+#}
 
 
 # nbf: add a file to a nb 'notebook'
@@ -213,8 +221,66 @@ function ,nbf {
     echo "usage: nbf file_name [notebook_name]"
 }
 
-function ,nc() {
-    /usr/local/bin/Rscript /Users/kelley/bin/netcdf_preview.R $*
-}
+#<> # git triple action
+#<> function ,g {
+#<>     if [ $# -eq 0 ]
+#<>     then
+#<>         git add .
+#<>         git commit -m "."
+#<>         git push
+#<>         return
+#<>     else
+#<>         git add .
+#<>         git commit -m "$1 $2 $3 $4 $5 $6 $7 $8 $9 $10"
+#<>         git push
+#<>         return
+#<>     fi
+#<> }
+
+
+#function ,nc() {
+#    /usr/local/bin/Rscript /Users/kelley/bin/netcdf_preview.R $*
+#}
 
 source <(fzf --zsh)
+
+# >>> juliaup initialize >>>
+
+# !! Contents within this block are managed by juliaup !!
+
+path=("${HOME}/.juliaup/bin" $path)
+export PATH
+# Tab completion for juliaup and julia channel selection
+[ -f "${HOME}/.julia/juliaup/completions/zsh.zsh" ] && source "${HOME}/.julia/juliaup/completions/zsh.zsh"
+
+# <<< juliaup initialize <<<
+export INSTALL4J_JAVA_HOME=$(/usr/libexec/java_home)
+#alias intrusion='cd ~/git/julia_flux'
+#alias x120='cd ~/git/dal/teaching/x120'
+#alias 3001='cd ~/git/dal/teaching/3001'
+#function ,oa() {
+#    git add .
+#    git commit -m .
+#    git push
+#    echo "using Pkg;Pkg.add(url=\"https://github.com/dankelley/OceanAnalysis.jl\", rev=\"develop\")" | julia
+#}
+alias ,e='nvim'
+alias ,ps='ps aux|grep'
+
+#alias gp='git log --all --decorate --oneline --graph'
+alias clean='\rm -f *~'
+# I don't know where I defined the next, but I want these for
+# bashmarks to work.
+unalias l
+unalias g
+source ~/.local/bin/bashmarks.sh
+
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+alias ,w='Rscript -e "foghorn::cran_incoming(\"whalestrike\")"'
+alias ,o='open'
+alias ,rs=',o -a RStudio'
+alias ,tmux='tmux new \; split-window -v'
