@@ -12,19 +12,10 @@ return {
                     scratch_repl = true,
                     -- Your repl definitions come here
                     repl_definition = {
-                        -- R = {
-                        --     -- Can be a table or a function that
-                        --     -- returns a table (see below)
-                        --     command = { "radian" },
-                        -- },
-                        -- r = {
-                        --     -- Can be a table or a function that
-                        --     -- returns a table (see below)
-                        --     command = { "radian" },
-                        -- },
-                        -- quarto = {
-                        --     command = { "radian" },
-                        -- },
+                        R = {
+                            command = { "/usr/local/bin/R" },
+                            format = require("iron.fts.common").bracketed_paste,
+                        },
                     },
                     -- How the repl window will be displayed
                     -- See below for more information
