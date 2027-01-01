@@ -7,23 +7,23 @@
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
 
--- Make CR send one line to the Julia console
+-- Make CR send one line to the Julia or R console
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = "julia",
+    pattern = { "julia", "r" },
     callback = function()
         local iron = require("iron.core")
-        -- Start the Julia REPL with <leader>jr
+        -- Start the REPL with <leader>jr
         vim.keymap.set("n", "<leader>jr", "<cmd>IronRepl<CR>", {
             buffer = true,
-            desc = "Start Julia REPL",
+            desc = "Start REPL",
         })
-        -- Send current line to Julia REPL, then move down one line
+        -- Send current line to REPL, then move down one line
         vim.keymap.set("n", "<CR>", function()
             iron.send_line()
             vim.cmd("normal! j")
         end, {
             buffer = true,
-            desc = "Send line to Julia REPL and move down",
+            desc = "Send line to REPL and move down",
         })
         -- Visual mode: send selected lines and stay on next line after selection
         vim.keymap.set("v", "<CR>", function()
@@ -33,7 +33,7 @@ vim.api.nvim_create_autocmd("FileType", {
             vim.cmd("normal! `>j") -- jump to end and go down one line
         end, {
             buffer = true,
-            desc = "Send visual selection to Julia REPL and move down",
+            desc = "Send visual selection to REPL and move down",
         })
     end,
 })
